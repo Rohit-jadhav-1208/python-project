@@ -1,42 +1,44 @@
 
-# Python Application Deployment using Jenkins
+# Python Application Deployment on AWS EC2
 
 ## Project Overview
 
-This project demonstrates how to deploy a Python application on AWS EC2 using Jenkins, GitHub Webhook, and Gunicorn.
+This project demonstrates how to deploy a Python application on an AWS EC2 instance using Amazon Linux 2023, Python, and a virtual environment.
 
-The application is accessible through the EC2 public IP address on port 5000.
+The application runs on port 5000 and is accessible through the EC2 public IP address.
 
 ## Technologies Used
 
 - AWS EC2
 - Amazon Linux 2023
 - Python 3
-- Jenkins
-- GitHub Webhook
+- Python Pip
 - Git
+- GitHub
 - Gunicorn
 - Python Virtual Environment
 
-## Architecture Flow
+## Project Architecture
 
-Developer
-    ↓
+```text id="8g1vbn"
 GitHub Repository
-    ↓
-GitHub Webhook
-    ↓
-Jenkins
-    ↓
-Python Application
-    ↓
+        |
+        v
 AWS EC2 Instance
-    ↓
+        |
+        v
+Python Virtual Environment
+        |
+        v
+Python Application (Port 5000)
+        |
+        v
 Browser Output
+```
 
 ## Project Structure
 
-```text id="sgh32a"
+```text id="owb3h1"
 python-project/
 ├── app.py
 ├── requirements.txt
@@ -48,90 +50,87 @@ python-project/
 
 ## Step-by-Step Implementation
 
-### Step 1: Update System Packages
+### Step 1: Launch AWS EC2 Instance
 
-```bash id="qtw2s1"
+Launch an EC2 instance using Amazon Linux 2023.
+
+### Step 2: Update System Packages
+
+```bash id="wmgrgx"
 sudo yum update -y
 ```
 
-### Step 2: Install Python and Pip
+### Step 3: Install Python and Pip
 
-```bash id="8m0ggk"
+```bash id="f6x5da"
 sudo yum install python3 python3-pip -y
 ```
 
-Check the installed versions:
+Check the Python and Pip versions:
 
-```bash id="3ctz5k"
+```bash id="w2agqv"
 python3 --version
 pip --version
 ```
 
-### Step 3: Install Git
+### Step 4: Install Git
 
-```bash id="b9az7f"
+```bash id="n6p54m"
 sudo yum install git -y
 ```
 
-### Step 4: Clone GitHub Repository
+### Step 5: Clone GitHub Repository
 
-```bash id="rj77jv"
+```bash id="3qrx6p"
 git clone https://github.com/Rohit-jadhav-1208/python-project.git
 ```
 
-```bash id="5qmkz8"
+Navigate to the project directory:
+
+```bash id="m5xk28"
 cd python-project
 ```
 
-### Step 5: Create Virtual Environment
+### Step 6: Create Virtual Environment
 
-```bash id="wq0pgc"
+```bash id="l6xd5g"
 python3 -m venv myenv
 ```
 
 Activate the virtual environment:
 
-```bash id="2mt55l"
+```bash id="9ewxy5"
 source myenv/bin/activate
 ```
 
-### Step 6: Install Dependencies
+### Step 7: Install Python Dependencies
 
-```bash id="pr4z3c"
+```bash id="txx74g"
 pip install -r requirements.txt
 ```
 
-```bash id="8cr0xt"
-pip install gunicorn
-```
+### Step 8: Configure EC2 Security Group
 
-### Step 7: Configure Security Group
+Allow the following inbound rules:
 
-Allow Custom TCP port 5000 in the EC2 security group.
+| Type | Protocol | Port |
+|------|----------|------|
+| SSH | TCP | 22 |
+| Custom TCP | TCP | 5000 |
 
-### Step 8: Run Python Application
+### Step 9: Run Python Application
 
-```bash id="6rv0yq"
+```bash id="o8y22q"
 python3 app.py
 ```
 
-### Step 9: Run Application in Background
+The application runs on port 5000.
 
-```bash id="4fm1yz"
-gunicorn --bind 0.0.0.0:5000 app:app --daemon
-```
+### Step 10: Access Application in Browser
 
-### Step 10: Configure Jenkins and GitHub Webhook
+Open the following URL:
 
-- Create a Jenkins job.
-- Connect the GitHub repository.
-- Configure deployment commands.
-- Configure GitHub Webhook.
-- Run the Jenkins build.
-
-### Step 11: Access Application
-
-```text id="ex43cb"
+```text id="4xkzpg"
 http://<EC2-PUBLIC-IP>:5000
 ```
 
@@ -139,27 +138,27 @@ http://<EC2-PUBLIC-IP>:5000
 
 ### 1. Input – Python Application Execution
 
-<img width="950" height="508" alt="Screenshot 2026-12-26 121809" src="https://github.com/user-attachments/assets/f353a0a9-7064-44ec-ba0f-2b4ae3949c77" />
+<img width="950" height="508" alt="Screenshot 2026-12-26 121809" src="https://github.com/user-attachments/assets/29a96c3e-5a1c-4d5b-849b-6ac9acf644d8" />
 
 
 ### 2. Output – Successful Application Deployment
 
-<img width="960" height="540" alt="Screenshot 2026-12-26 121514" src="https://github.com/user-attachments/assets/5486d9b1-cfe8-4e2a-bd55-51d690837b87" />
+<img width="960" height="540" alt="Screenshot 2026-12-26 121514" src="https://github.com/user-attachments/assets/4a4a875c-e358-4ed1-b4ca-3c3ea2538d02" />
 
 
 ## Learning Outcomes
 
-- Python application deployment on AWS EC2.
-- Jenkins automation.
-- GitHub Webhook integration.
-- Python virtual environment.
-- Gunicorn background execution.
-- EC2 security group configuration.
-- Git and GitHub repository management.
+- Deploying a Python application on AWS EC2.
+- Installing Python and Pip.
+- Creating Python virtual environments.
+- Installing application dependencies.
+- Cloning GitHub repositories.
+- Configuring EC2 security groups.
+- Accessing applications using a public IP address and port number.
 
 ## Author
 
-Rohit Jadhav
+**Rohit Jadhav**
 
 Aspiring AWS Cloud and DevOps Engineer
 
